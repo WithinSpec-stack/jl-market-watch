@@ -106,8 +106,7 @@
     fetch('data.json')
       .then(res => res.json())
       .then(data => {
-        const dt = new Date(data.last_updated);
-        document.getElementById('updated').textContent = 'Updated: ' + dt.toLocaleString();
+        document.getElementById('updated').textContent = 'Updated: ' + data.last_updated;
 
         const g = data.gold;
         document.getElementById('gold-spot').textContent = `S$${g.spot_sgd_per_g.toFixed(2)} / g`;
