@@ -1,0 +1,21 @@
+# === REFRESH SCHEDULE ===
+# Daily at 09:00 SGT (via GitHub Actions cron)
+
+# === GOLD (SG) ===
+GOLD_SPOT: XAUUSD -> SGD/g
+GOLD_RETAIL: Goldheart 999 Board Rate (manual/override)
+GOLD_TARGET: 10g 999 Gold Ring (~S$153/g spot vs ~S$225/g board rate ref)
+
+# === STOCK TICKERS ===
+NVDA
+AAPL
+AMAT
+
+# === COLLECTIBLES / BUY-LIST ===
+# Format: Name | Grade/Type | Target Buy (SGD) | Last Comp (SGD) | Image
+Umbreon ex (MEP 110) Promo | Raw / PSA 9 | 100 | 100 | assets/umbreon_mep110.jpg
+Umbreon ex (MEP 110) Promo | PSA 10 | 450 | 520 | assets/umbreon_mep110_psa10.jpg
+Pokemon 30th Celebration UPC - Day (Espeon ex) | Sealed | - | - | assets/upc_day.jpg
+Pokemon 30th Celebration UPC - Night (Umbreon ex) | Sealed | - | - | assets/upc_night.jpg
+Naoki Saito XY Promo Pikachu (Oval Head) | ARS / PSA Slab | - | - | assets/pikachu_xy.jpg
+Batman: Hush / Jim Lee Variant | CGC 9.8 Slab | - | - | assets/jimlee_98.jpg

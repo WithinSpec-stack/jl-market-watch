@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL Market Watch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Google Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .updated { font-size: 0.85rem; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .big-num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem;
+    }
+    .row:last-child { border-bottom: none; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .tag {
+      font-size: 0.75rem;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JL Market Watch</h1>
+    <div class="updated" id="updated">Loading...</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Gold (999 Spot vs Retail)</h2>
+      <div class="big-num" id="gold-spot">--</div>
+      <div style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;" id="gold-oz">--</div>
+      <div class="row"><span>Goldheart Board Rate</span><span id="gold-board">--</span></div>
+      <div class="row"><span>Retail Spread / g</span><span id="gold-spread">--</span></div>
+      <div class="row"><span>10g Ring Melt Est.</span><span id="gold-10g">--</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Equities (USD)</h2>
+      <div id="equities-list"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Collectibles &amp; Buy-List (SGD)</h2>
+    <div id="collectibles-list"></div>
+  </div>
+
+  <script>
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        const dt = new Date(data.last_updated);
+        document.getElementById('updated').textContent = 'Updated: ' + dt.toLocaleString();
+
+        const g = data.gold;
+        document.getElementById('gold-spot').textContent = `S$${g.spot_sgd_per_g.toFixed(2)} / g`;
+        document.getElementById('gold-oz').textContent = `Global: US$${g.xau_usd_per_oz.toFixed(2)}/oz  •  USD/SGD: ${g.usd_sgd.toFixed(4)}`;
+        document.getElementById('gold-board').textContent = `S$${g.goldheart_board_sgd_per_g.toFixed(2)} / g`;
+        const spread = g.goldheart_board_sgd_per_g - g.spot_sgd_per_g;
+        document.getElementById('gold-spread').textContent = `+S$${spread.toFixed(2)} (${((spread / g.spot_sgd_per_g) * 100).toFixed(1)}%)`;
+        document.getElementById('gold-10g').textContent = `S$${g.ten_g_ring_melt_sgd.toFixed(2)}`;
+
+        const eqEl = document.getElementById('equities-list');
+        eqEl.innerHTML = data.equities.map(e => {
+          const cls = e.change_pct >= 0 ? 'pos' : 'neg';
+          const sign = e.change_pct >= 0 ? '+' : '';
+          return `<div class="row">
+            <strong>${e.ticker}</strong>
+            <span>$${e.price.toFixed(2)} <span class="${cls}">(${sign}${e.change_pct.toFixed(2)}%)</span></span>
+          </div>`;
+        }).join('');
+
+        const colEl = document.getElementById('collectibles-list');
+        colEl.innerHTML = data.collectibles.map(c => {
+          return `<div class="row">
+            <div><strong>${c.name}</strong><span class="tag">${c.grade}</span></div>
+            <div>Target: S$${c.target_buy_sgd} &nbsp;|&nbsp; Comp: S$${c.last_comp_sgd}</div>
+          </div>`;
+        }).join('');
+      })
+      .catch(err => {
+        document.getElementById('updated').textContent = 'Run via local server (see note)';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
