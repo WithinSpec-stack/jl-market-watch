@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-31T06:11:37.144151",
+  "last_updated": "2026-12-31 14:40:49 SGT",
   "gold": {
     "usd_sgd": 1.3,
-    "xau_usd_per_oz": 3567.35,
-    "spot_sgd_per_g": 149.1,
+    "xau_usd_per_oz": 3569.39,
+    "spot_sgd_per_g": 149.19,
     "goldheart_board_sgd_per_g": 225.0,
-    "ten_g_ring_melt_sgd": 1491.0
+    "ten_g_ring_melt_sgd": 1491.9
   },
   "equities": [
     {
@@ -24,48 +24,5 @@
       "change_pct": -3.64
     }
   ],
-  "collectibles": [
-    {
-      "name": "Umbreon ex (MEP 110) Promo",
-      "grade": "Raw / PSA 9",
-      "target_buy_sgd": 100.0,
-      "last_comp_sgd": 100.0,
-      "image": "assets/umbreon_mep110.jpg"
-    },
-    {
-      "name": "Umbreon ex (MEP 110) Promo",
-      "grade": "PSA 10",
-      "target_buy_sgd": 450.0,
-      "last_comp_sgd": 520.0,
-      "image": "assets/umbreon_mep110_psa10.jpg"
-    },
-    {
-      "name": "Pokemon 30th Celebration UPC - Day (Espeon ex)",
-      "grade": "Sealed",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
-      "image": "assets/upc_day.jpg"
-    },
-    {
-      "name": "Pokemon 30th Celebration UPC - Night (Umbreon ex)",
-      "grade": "Sealed",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
-      "image": "assets/upc_night.jpg"
-    },
-    {
-      "name": "Naoki Saito XY Promo Pikachu (Oval Head)",
-      "grade": "ARS / PSA Slab",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
-      "image": "assets/pikachu_xy.jpg"
-    },
-    {
-      "name": "Batman: Hush / Jim Lee Variant",
-      "grade": "CGC 9.8 Slab",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
-      "image": "assets/jimlee_98.jpg"
-    }
-  ]
+  "collectibles": []
 }
