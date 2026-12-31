@@ -1,54 +1,81 @@
+import csv
+import io
 import json
-import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import requests
 import yfinance as yf
 
+BASE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSuzvY7v0N7s0kYD060c3rSiz4J2LIqZH6vX7jL8a7VZyXMyDZs8zngbqxlBrJmF697VvZUp_1sLmep/pub"
 
-def parse_watchlist(path="watchlist.txt"):
+SHEET_URLS = {
+    "config": f"{BASE_CSV}?gid=0&single=true&output=csv",
+    "stocks": f"{BASE_CSV}?gid=1&single=true&output=csv",
+    "collectibles": f"{BASE_CSV}?gid=2&single=true&output=csv",
+}
+
+SGT = timezone(timedelta(hours=8))
+
+
+def fetch_csv_rows(url):
+    res = requests.get(url, timeout=15)
+    res.raise_for_status()
+    return list(csv.DictReader(io.StringIO(res.text)))
+
+
+def parse_number(value, default=0.0):
+    if value is None:
+        return default
+    cleaned = str(value).replace(",", "").replace("$", "").replace("S", "").strip()
+    if cleaned in ("", "-"):
+        return default
+    try:
+        return float(cleaned)
+    except ValueError:
+        return default
+
+
+def load_from_google_sheet():
+    goldheart_rate = 225.00
     tickers = []
     collectibles = []
-    goldheart_rate = 225.00
-    section = None
 
-    if not os.path.exists(path):
-        print(f"[!] {path} not found, using defaults.")
-        return ["NVDA", "AAPL", "AMAT"], [], goldheart_rate
+    # 1. Config tab
+    try:
+        for row in fetch_csv_rows(SHEET_URLS["config"]):
+            key = (row.get("Key") or "").strip().lower()
+            if key == "goldheart_board_rate_sgd":
+                goldheart_rate = parse_number(row.get("Value"), default=225.00)
+    except Exception as e:
+        print(f"[!] Config CSV error: {e}")
 
-    with open(path, "r", encoding="utf-8") as f:
-        for raw_line in f:
-            line = raw_line.strip()
-            if not line:
-                continue
-            if line.startswith("# ==="):
-                upper = line.upper()
-                if "STOCK TICKERS" in upper:
-                    section = "STOCKS"
-                elif "COLLECTIBLES" in upper:
-                    section = "COLLECTIBLES"
-                elif "GOLD" in upper:
-                    section = "GOLD"
-                else:
-                    section = None
-                continue
-            if line.startswith("#"):
-                continue
+    # 2. Stocks tab
+    try:
+        for row in fetch_csv_rows(SHEET_URLS["stocks"]):
+            ticker = (row.get("Ticker") or "").strip().upper()
+            if ticker:
+                tickers.append(ticker)
+    except Exception as e:
+        print(f"[!] Stocks CSV error: {e}")
 
-            if section == "STOCKS":
-                tickers.append(line.upper())
-            elif section == "COLLECTIBLES" and "|" in line:
-                parts = [p.strip() for p in line.split("|")]
-                if len(parts) >= 4:
-                    target = float(parts[2]) if parts[2] not in ("", "-") else 0.0
-                    comp = float(parts[3]) if parts[3] not in ("", "-") else 0.0
-                    image = parts[4] if len(parts) >= 5 else ""
-                    collectibles.append({
-                        "name": parts[0],
-                        "grade": parts[1],
-                        "target_buy_sgd": target,
-                        "last_comp_sgd": comp,
-                        "image": image,
-                    })
+    if not tickers:
+        tickers = ["NVDA", "AAPL", "AMAT"]
+
+    # 3. Collectibles tab
+    try:
+        for row in fetch_csv_rows(SHEET_URLS["collectibles"]):
+            name = (row.get("Name") or "").strip()
+            if not name:
+                continue
+            collectibles.append({
+                "name": name,
+                "grade": (row.get("Grade") or "").strip(),
+                "target_buy_sgd": parse_number(row.get("Target Buy (SGD)"), 0.0),
+                "last_comp_sgd": parse_number(row.get("Last Comp (SGD)"), 0.0),
+                "image": (row.get("Image Path") or "").strip(),
+                "url": (row.get("Listing URL") or "").strip(),
+            })
+    except Exception as e:
+        print(f"[!] Collectibles CSV error: {e}")
 
     return tickers, collectibles, goldheart_rate
 
@@ -79,8 +106,8 @@ def get_gold_usd_per_oz():
 
 
 def fetch_market_data():
-    print("[+] Reading watchlist.txt...")
-    tickers, collectibles, goldheart_rate = parse_watchlist("watchlist.txt")
+    print("[+] Reading JL Market Watch Control Panel (Google Sheets)...")
+    tickers, collectibles, goldheart_rate = load_from_google_sheet()
 
     print("[+] Fetching USD/SGD & XAU/USD...")
     usd_sgd_data = get_live_quote("SGD=X")
@@ -92,8 +119,10 @@ def fetch_market_data():
     print(f"[+] Fetching {len(tickers)} tickers: {', '.join(tickers)}...")
     equities = [q for t in tickers if (q := get_live_quote(t))]
 
+    now_sgt = datetime.now(SGT).strftime("%Y-%m-%d %H:%M:%S SGT")
+
     data = {
-        "last_updated": datetime.now().isoformat(),
+        "last_updated": now_sgt,
         "gold": {
             "usd_sgd": usd_sgd,
             "xau_usd_per_oz": round(gold_oz_usd, 2),
