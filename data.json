@@ -1,27 +1,27 @@
 {
-  "last_updated": "2026-12-31 14:52:05 SGT",
+  "last_updated": "2027-01-01 09:53:50 SGT",
   "gold": {
     "usd_sgd": 1.3,
-    "xau_usd_per_oz": 3570.56,
-    "spot_sgd_per_g": 149.23,
+    "xau_usd_per_oz": 3575.97,
+    "spot_sgd_per_g": 149.46,
     "goldheart_board_sgd_per_g": 225.0,
-    "ten_g_ring_melt_sgd": 1492.3
+    "ten_g_ring_melt_sgd": 1494.6
   },
   "equities": [
     {
       "ticker": "NVDA",
-      "price": 136.67,
-      "change_pct": -2.94
+      "price": NaN,
+      "change_pct": NaN
     },
     {
       "ticker": "AAPL",
-      "price": 339.98,
-      "change_pct": -0.72
+      "price": NaN,
+      "change_pct": NaN
     },
     {
       "ticker": "AMAT",
-      "price": 291.13,
-      "change_pct": -3.64
+      "price": NaN,
+      "change_pct": NaN
     }
   ],
   "collectibles": [
@@ -58,20 +58,28 @@
       "url": ""
     },
     {
-      "name": "Naoki Saito XY Promo Pikachu (Oval Head)",
-      "grade": "ARS / PSA Slab",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
+      "name": "X-Men Facsimile Edition #1 CGC 9.8 Signature Series Signed Jim Lee Top Pop 1/11",
+      "grade": "CGC 9.8 SS",
+      "target_buy_sgd": 224.0,
+      "last_comp_sgd": 263.0,
       "image": "",
-      "url": ""
+      "url": "https://www.ebay.com/itm/920206397166"
     },
     {
-      "name": "Batman: Hush / Jim Lee Variant",
-      "grade": "CGC 9.8 Slab",
-      "target_buy_sgd": 0.0,
-      "last_comp_sgd": 0.0,
+      "name": "Batman #158 CGC 9.8 signed By Jim Lee (SDCC Sketch)",
+      "grade": "CGC 9.8 SS",
+      "target_buy_sgd": 221.0,
+      "last_comp_sgd": 260.0,
       "image": "",
-      "url": ""
+      "url": "https://www.ebay.com/itm/327033809741"
+    },
+    {
+      "name": "DC Comics Detective Comics #1027 CGC 9.8 SS Signed Lee/Sinclair/Williams",
+      "grade": "CGC 9.8 SS",
+      "target_buy_sgd": 320.0,
+      "last_comp_sgd": 377.0,
+      "image": "",
+      "url": "https://www.ebay.com/itm/147704053548"
     }
   ]
 }
