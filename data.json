@@ -1,27 +1,27 @@
 {
-  "last_updated": "2027-01-01 09:53:50 SGT",
+  "last_updated": "2027-01-02 08:36:56 SGT",
   "gold": {
     "usd_sgd": 1.3,
-    "xau_usd_per_oz": 3575.97,
-    "spot_sgd_per_g": 149.46,
+    "xau_usd_per_oz": 3576.15,
+    "spot_sgd_per_g": 149.47,
     "goldheart_board_sgd_per_g": 225.0,
-    "ten_g_ring_melt_sgd": 1494.6
+    "ten_g_ring_melt_sgd": 1494.7
   },
   "equities": [
     {
       "ticker": "NVDA",
-      "price": NaN,
-      "change_pct": NaN
+      "price": 134.85,
+      "change_pct": -4.92
     },
     {
       "ticker": "AAPL",
-      "price": NaN,
-      "change_pct": NaN
+      "price": 337.33,
+      "change_pct": -2.41
     },
     {
       "ticker": "AMAT",
-      "price": NaN,
-      "change_pct": NaN
+      "price": 286.24,
+      "change_pct": -3.79
     }
   ],
   "collectibles": [
