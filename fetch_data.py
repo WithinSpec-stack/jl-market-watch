@@ -5,6 +5,19 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yfinance as yf
 
+import math
+
+def clean_val(v):
+    if v is None:
+        return None
+    try:
+        f = float(v)
+        if math.isnan(f) or math.isinf(f):
+            return None
+        return round(f, 2)
+    except (TypeError, ValueError):
+        return None
+
 BASE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSuzvY7v0N7s0kYD060c3rSiz4J2LIqZH6vX7jL8a7VZyXMyDZs8zngbqxlBrJmF697VvZUp_1sLmep/pub"
 
 SHEET_URLS = {
@@ -111,13 +124,23 @@ def fetch_market_data():
 
     print("[+] Fetching USD/SGD & XAU/USD...")
     usd_sgd_data = get_live_quote("SGD=X")
-    usd_sgd = usd_sgd_data["price"] if usd_sgd_data else 1.35
+    usd_sgd = clean_val(usd_sgd_data.get("price")) if usd_sgd_data else 1.35
+    if usd_sgd is None:
+        usd_sgd = 1.35
 
     gold_oz_usd = get_gold_usd_per_oz()
     spot_sgd_per_g = round((gold_oz_usd * usd_sgd) / 31.1035, 2) if gold_oz_usd else 0.0
 
     print(f"[+] Fetching {len(tickers)} tickers: {', '.join(tickers)}...")
-    equities = [q for t in tickers if (q := get_live_quote(t))]
+    raw_equities = [q for t in tickers if (q := get_live_quote(t))]
+    equities = [
+        {
+            "ticker": q["ticker"],
+            "price": clean_val(q.get("price")),
+            "change_pct": clean_val(q.get("change_pct")),
+        }
+        for q in raw_equities
+    ]
 
     now_sgt = datetime.now(SGT).strftime("%Y-%m-%d %H:%M:%S SGT")
 
@@ -135,7 +158,7 @@ def fetch_market_data():
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
+        json.dump(data, f, indent=2, allow_nan=False)
     print(f"[+] Done! Saved data.json (Gold: S${spot_sgd_per_g}/g | {len(equities)} stocks | {len(collectibles)} collectibles)")
 
 
