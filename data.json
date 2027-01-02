@@ -1,11 +1,11 @@
 {
-  "last_updated": "2027-01-02 08:36:56 SGT",
+  "last_updated": "2027-01-02 09:44:26 SGT",
   "gold": {
     "usd_sgd": 1.3,
-    "xau_usd_per_oz": 3576.15,
-    "spot_sgd_per_g": 149.47,
+    "xau_usd_per_oz": 3575.64,
+    "spot_sgd_per_g": 149.45,
     "goldheart_board_sgd_per_g": 225.0,
-    "ten_g_ring_melt_sgd": 1494.7
+    "ten_g_ring_melt_sgd": 1494.5
   },
   "equities": [
     {
